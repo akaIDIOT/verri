@@ -42,15 +42,15 @@ def git(*args):
     """
     try:
         return subprocess.check_output(('git', *args), stderr=subprocess.PIPE, text=True).strip()
-    except FileNotFoundError as error:
-        raise CommandError('git') from error
-    except subprocess.CalledProcessError as error:
-        message = error.stderr.strip() if error.stderr else None
-        if error.returncode == 128 and message:
+    except FileNotFoundError as e:
+        raise CommandError('git') from e
+    except subprocess.CalledProcessError as e:
+        error = e.stderr.strip() if e.stderr else None
+        if e.returncode == 128 and error:
             # 128 signals a fatal error from git
-            if 'not a git repository' in message:
-                raise NoRepository(message) from error
-            raise CommandError(message) from error
+            if 'not a git repository' in error:
+                raise NoRepository(error) from e
+            raise CommandError(error) from e
         # git might have failed for another reason, continue original error
         raise
 
@@ -100,7 +100,7 @@ def clean():
 
 def branch():
     """
-    The name of the current branch, if available.
+    The name of the current branch, falling back to the branch reported by the CI/CD environment if there is none.
 
     :return: The name of the current branch, `None` if there is none.
     """

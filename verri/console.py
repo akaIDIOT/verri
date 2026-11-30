@@ -15,6 +15,8 @@ def main(args=None):
     parser.add_argument(
         '-n',
         '--no-newline',
+        # flag targets the end parameter for print(), defaulting to a newline, setting it to an empty string when the
+        # flag is provided, omitting the newline on -n / --no-newline is passed
         dest='end',
         action='store_const',
         const='',

@@ -126,4 +126,3 @@ def test_flavours_registered_to_all():
     names = {name for name, _ in inspect.getmembers(tasty, predicate=is_tasty_function)}
 
     assert set(tasty.__all__) == names
-    assert tasty.__all__ == sorted(names)

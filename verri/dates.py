@@ -42,3 +42,10 @@ def from_ts(ts: int | float) -> dt.datetime:
     :return: A `datetime` instance in UTC.
     """
     return dt.datetime.fromtimestamp(ts, tz=dt.UTC)
+
+
+__all__ = [
+    'from_ts',
+    'midnight',
+    'now',
+]

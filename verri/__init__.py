@@ -80,3 +80,8 @@ def version(func=None, /, *, fallback=None):
     else:
         # form @version(fallback=...)
         return partial(version, fallback=fallback)
+
+
+__all__ = [
+    'version',
+]

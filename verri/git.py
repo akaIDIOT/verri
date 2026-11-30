@@ -128,3 +128,13 @@ def _is_commit(ref):
         return len(bytes.fromhex(ref)) in {20, 32}
     except ValueError:
         return False
+
+
+__all__ = [
+    'branch',
+    'clean',
+    'commit_ts',
+    'num_commits_since',
+    'short',
+    'resolve',
+]

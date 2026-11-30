@@ -30,3 +30,8 @@ def main(args=None):  # noqa: SMP903 (function not aimed at users and not includ
     args = parser.parse_args(args)
     # (…) assume the requested flavour attribute exists
     print(getattr(tasty, args.flavour)(), end=args.end)
+
+
+__all__ = [
+    'main',
+]

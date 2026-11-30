@@ -99,4 +99,9 @@ def pineapple():
             return f'{commit_version}.dev{num_commits}+{git.short(ref) if git.clean() else "dirty"}'
 
 
-__all__ = sorted(('mango', 'cherry', 'strawberry', 'pineapple'))
+__all__ = [
+    'mango',
+    'cherry',
+    'strawberry',
+    'pineapple',
+]

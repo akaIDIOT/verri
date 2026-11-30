@@ -20,3 +20,10 @@ class RepositoryTooShallow(ValueError):
     """
 
     version_local = 'vcs.too.shallow'
+
+
+__all__ = [
+    'CommandError',
+    'NoRepository',
+    'RepositoryTooShallow',
+]

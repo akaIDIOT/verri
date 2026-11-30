@@ -88,7 +88,7 @@ def pineapple():
         (
             environments.on_ci(),
             git.clean(),
-            branch := git.branch(),
+            branch := (git.branch() or environments.ci_current_branch()),
             # local git typically has no concept of a default branch, assume it'll be either 'main' or 'master'
             branch == environments.ci_default_branch() or branch in {'main', 'master'},
         )

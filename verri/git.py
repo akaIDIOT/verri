@@ -5,7 +5,7 @@ Utility functions related to git repositories.
 import subprocess
 from pathlib import Path
 
-from verri import dates, environments
+from verri import dates
 from verri.errors import CommandError, NoRepository, RepositoryTooShallow
 
 
@@ -51,11 +51,11 @@ def clean():
 
 def branch():
     """
-    The name of the current branch, falling back to the branch reported by the CI/CD environment if there is none.
+    The name of the current branch, if available.
 
     :return: The name of the current branch, `None` if there is none.
     """
-    return git('branch', '--show-current') or environments.ci_current_branch()
+    return git('branch', '--show-current') or None
 
 
 def resolve(ref='HEAD'):

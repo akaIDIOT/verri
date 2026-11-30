@@ -102,6 +102,7 @@ style = "ordered"
 select = [
     "SMP1",  # naming
     "SMP2",  # layout
+    "SMP4",  # public-api
     "SMP5",  # logic
     "SMP7",  # classes
     "SMP8",  # tests

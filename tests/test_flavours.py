@@ -4,13 +4,9 @@ from contextlib import nullcontext
 import pytest
 from freezegun import freeze_time
 
+from tests import identify_repo
 from verri import tasty
 from verri.tasty import cherry, mango, pineapple, strawberry
-
-
-def identify_repo(repo, *values):
-    # a regular pytest param, identified by its first argument
-    return pytest.param(repo, *values, id=repo)
 
 
 @pytest.mark.parametrize(

@@ -5,7 +5,7 @@ icon: lucide/terminal
 # CLI
 
 Whether for debugging or integration into a process where calling a Python function is complicated, `verri` exposes a
-simple commandline interface that will output the same flavours of PEP-440 compliant versions:
+simple command line interface that will output the same flavours of PEP-440 compliant versions:
 
 ```console
 $ verri tasty pineapple

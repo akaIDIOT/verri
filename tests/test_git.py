@@ -5,13 +5,9 @@ from unittest.mock import patch
 
 import pytest
 
+from tests import identify_repo
 from verri import dates, git
 from verri.errors import CommandError, NoRepository, RepositoryTooShallow
-
-
-def identify_repo(repo, *values):
-    # a regular pytest param, identified by its first argument
-    return pytest.param(repo, *values, id=repo)
 
 
 def test_commit_ts(inside_repo):

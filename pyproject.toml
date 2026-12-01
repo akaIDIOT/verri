@@ -26,7 +26,7 @@ Homepage = "https://github.com/akaIDIOT/verri/"
 check = [
     "ruff",
     "rumdl",
-    "simplint",
+    "simplint>=0.14.7",
 ]
 docs = [
     "mkdocstrings-python",

@@ -1,7 +1,4 @@
-"""
-Utility functions related to git repositories.
-"""
-
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -30,7 +27,7 @@ def resolve(ref='HEAD'):
     return git('rev-parse', ref)
 
 
-def git(*args):
+def git(*args):  # noqa: SMP403 (not part of the public api, name kept to make call sites more readable)
     """
     Runs the `git` command line, returning its output.
 
@@ -67,7 +64,7 @@ def num_commits_since(ts):
         keepends=False
     )
 
-    if commits and (shallow := shallow_refs()) and commits[-1] in shallow:
+    if commits and (shallow := _shallow_refs()) and commits[-1] in shallow:
         # oldest commit that is included with the --since filter is shallow, unable to check whether there *should* be
         # more commits that would match the --since filter, refuse an unclear commit count
         raise RepositoryTooShallow(commits[-1])
@@ -75,7 +72,7 @@ def num_commits_since(ts):
     return len(commits)
 
 
-def shallow_refs():
+def _shallow_refs():
     """
     The commit hashes at which the repository is shallow.
 
@@ -130,7 +127,15 @@ def _is_commit(ref):
         return False
 
 
+AVAILABLE = bool(shutil.which('git'))
+"""
+Value indicating whether this git backend is available (i.e.: the Python runtime indicates that a `git` command is 
+available).
+"""
+
+
 __all__ = [
+    'AVAILABLE',
     'branch',
     'clean',
     'commit_ts',

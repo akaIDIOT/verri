@@ -98,7 +98,7 @@ def test_resolve_short(inside_repo, repo, expected_feedback, commit):
 )
 def test_shallow_refs(inside_repo, repo, expected_refs):
     with inside_repo(repo):
-        assert git.shallow_refs() == expected_refs
+        assert git._shallow_refs() == expected_refs
 
 
 def test_no_git():

@@ -53,3 +53,11 @@ def ci_current_branch():
             return branch.strip()
         case {'GITLAB_CI': _, 'CI_COMMIT_BRANCH': branch}:
             return branch.strip()
+
+
+__all__ = [
+    'ci',
+    'ci_current_branch',
+    'ci_default_branch',
+    'on_ci',
+]

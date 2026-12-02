@@ -12,7 +12,6 @@ def mango():
     `yyyy.mm.dd`, without leading zeroes.
 
     !!! warning
-
         This flavour takes nothing but the current date into account, potentially creating the same version number for
         multiple releases made on the same day.
     """
@@ -27,7 +26,6 @@ def cherry():
     since [midnight][verri.dates.midnight].
 
     !!! warning
-
         Depending on your build system, and the speed at which your project gets built, constructing different versions
         during the same build process can cause issues. Use with caution.
     """
@@ -45,18 +43,17 @@ def strawberry():
     formatted as `yyyy.mm.dd.n`, where `n` is the number of other first parent commits than `HEAD` on the same date.
 
     !!! fallback
-
         This flavour will fall back to [`mango`][verri.tasty.mango] flavour on error, see
         [error handling](caveats.md#error-handling).
     """
     ref = git.resolve()
     commit_ts = git.commit_ts(ref)
-    n = git.num_commits_since(dates.midnight(commit_ts))
+    num_commits = git.num_commits_since(dates.midnight(commit_ts))
 
     if git.clean():
-        return f'{commit_ts.year}.{commit_ts.month}.{commit_ts.day}.{max(0, n - 1)}'
+        return f'{commit_ts.year}.{commit_ts.month}.{commit_ts.day}.{max(0, num_commits - 1)}'
     else:
-        return f'{commit_ts.year}.{commit_ts.month}.{commit_ts.day}.{max(0, n - 1)}+dirty'
+        return f'{commit_ts.year}.{commit_ts.month}.{commit_ts.day}.{max(0, num_commits - 1)}+dirty'
 
 
 @version(fallback=mango)
@@ -75,14 +72,13 @@ def pineapple():
     If not, a development version number will be created.
 
     !!! fallback
-
         This flavour will fall back to [`mango`][verri.tasty.mango] flavour on error, see
         [error handling](caveats.md#error-handling).
     """
     ref = git.resolve()
     commit_ts = git.commit_ts(ref)
     commit_version = f'{commit_ts.year}.{commit_ts.month}.{commit_ts.day}'
-    n = git.num_commits_since(dates.midnight(commit_ts))
+    num_commits = git.num_commits_since(dates.midnight(commit_ts))
     # combine all requirements for the version under construction to be considered a releasable pineapple
     release = all(
         (
@@ -94,10 +90,18 @@ def pineapple():
         )
     )
 
-    match release, n:
+    match release, num_commits:
         case True, 1 | 0:
             return commit_version
-        case True, n if n > 1:
-            return f'{commit_version}.{n - 1}'
+        case True, num_commits if num_commits > 1:
+            return f'{commit_version}.{num_commits - 1}'
         case _:
-            return f'{commit_version}.dev{n}+{git.short(ref) if git.clean() else "dirty"}'
+            return f'{commit_version}.dev{num_commits}+{git.short(ref) if git.clean() else "dirty"}'
+
+
+__all__ = [
+    'mango',
+    'cherry',
+    'strawberry',
+    'pineapple',
+]

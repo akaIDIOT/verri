@@ -13,6 +13,14 @@ try:
 except ImportError:
     AVAILABLE = False
 
+
+def branch():
+    with _repo() as repo, suppress(LookupError):
+        return porcelain.active_branch(repo).decode('utf-8')
+
+    return None
+
+
 @contextmanager
 def _repo():
     try:
@@ -21,11 +29,17 @@ def _repo():
         raise NoRepository('fatal: not a git repository') from error
 
 
+def clean():
+    with _repo() as repo:
+        status = porcelain.status(repo, untracked_files='no')
+        return not any(status.staged.values()) and not status.unstaged
 
-def branch(): ...
 
+def commit_ts(ref='HEAD'):
+    with _repo() as repo:
+        commit = repo[_rev_parse(repo, ref)]
+        return dates.from_ts(commit.commit_time)
 
-def clean(): ...
 
 def _rev_parse(repo, ref):
     try:
@@ -36,22 +50,44 @@ def _rev_parse(repo, ref):
         # TODO: "CommandError" is odd when this was reached without calling a command
         raise CommandError from error
 
-def commit_ts(ref='HEAD'): ...
+
+def num_commits_since(ts):
+    with _repo() as repo:
+        commits = list(_follow_first_parent(repo, start=repo.head(), since=int(ts.timestamp())))
+
+    return len(commits)
 
 
-def num_commits_since(ts): ...
+def _follow_first_parent(repo, start, since):
+    shallow = repo.get_shallow()
+    sha = start
+    while sha and (commit := repo[sha]) and commit.commit_time >= since:
+        yield sha
+
+        if sha in shallow:
+            raise RepositoryTooShallow(sha)
+
+        sha = commit.parents and commit.parents[0]
 
 
-def short(ref='HEAD'): ...
+def short(ref='HEAD'):
+    if _is_commit(ref):
+        return ref[:7]
+    else:
+        return short(resolve(ref))
 
 
-def resolve(ref='HEAD'): ...
+# TODO: function is duplicated
+def _is_commit(ref):
+    try:
+        return len(bytes.fromhex(ref)) in {20, 32}
+    except ValueError:
+        return False
 
 
-AVAILABLE = bool(dulwich)
-"""
-Value indicating whether this git backend is available (i.e.: dulwich is importable).
-"""
+def resolve(ref='HEAD'):
+    with _repo() as repo:
+        return _rev_parse(repo, ref).decode('utf-8')
 
 
 __all__ = [

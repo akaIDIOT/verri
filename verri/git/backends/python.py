@@ -1,7 +1,25 @@
+from contextlib import contextmanager, suppress
+
+from verri import dates
+from verri.errors import CommandError, NoRepository, RepositoryTooShallow
+
+
 try:
-    import dulwich
+    from dulwich import porcelain
+    from dulwich.errors import NotGitRepository
+    from dulwich.repo import Repo
+
+    AVAILABLE = True
 except ImportError:
-    dulwich = None
+    AVAILABLE = False
+
+@contextmanager
+def _repo():
+    try:
+        yield Repo.discover()
+    except NotGitRepository as error:
+        raise NoRepository('fatal: not a git repository') from error
+
 
 
 def branch(): ...
@@ -9,6 +27,14 @@ def branch(): ...
 
 def clean(): ...
 
+def _rev_parse(repo, ref):
+    try:
+        # TODO: does not seem to support short refs, though it claims to?
+        return porcelain.rev_parse(repo, ref)
+    except KeyError as error:
+        # TODO: error message
+        # TODO: "CommandError" is odd when this was reached without calling a command
+        raise CommandError from error
 
 def commit_ts(ref='HEAD'): ...
 

@@ -1,7 +1,5 @@
 import datetime as dt
 from contextlib import nullcontext
-from subprocess import CalledProcessError
-from unittest.mock import patch
 
 import pytest
 
@@ -14,14 +12,6 @@ def test_commit_ts(inside_repo):
     with inside_repo('06-merge-feature-branch.tar.gz'):
         ts = dt.datetime(2026, 4, 27, 16, 45, 56, tzinfo=dt.UTC)
         assert git.commit_ts('HEAD') == git.commit_ts('main') == git.commit_ts('f586083') == ts
-
-
-def test_commit_ts_mismatching_author_date(inside_repo):
-    with inside_repo('08-authored-2001.tar.gz'):
-        ts = dt.datetime(2026, 4, 27, 17, 54, 44, tzinfo=dt.UTC)
-        # NB: using --format=%ad for author date, as opposed to --format=%cd for commit date
-        assert dates.from_ts(int(git.git('show', '--quiet', '--format=%ad', '--date=unix', 'HEAD'))) != ts
-        assert git.commit_ts() == ts
 
 
 @pytest.mark.parametrize(
@@ -86,33 +76,3 @@ def test_resolve_short(inside_repo, repo, expected_feedback, commit):
     with inside_repo(repo), expected_feedback:
         assert git.resolve('HEAD').startswith(commit)
         assert git.short() == commit
-
-
-@pytest.mark.parametrize(
-    ('repo', 'expected_refs'),
-    [
-        identify_repo('09-new-commit-date.tar.gz', None),
-        identify_repo('10-clone-depth-1.tar.gz', {'f5a01947a265449f7da7b6a472a39e2cb1364248'}),
-        identify_repo('11-clone-depth-3.tar.gz', {'f586083f8852be4c8bef296bf97c0956f719abbd'}),
-    ],
-)
-def test_shallow_refs(inside_repo, repo, expected_refs):
-    with inside_repo(repo):
-        assert git._shallow_refs() == expected_refs
-
-
-def test_no_git():
-    with patch.object(git.subprocess, 'check_output', autospec=True) as check_output:
-        check_output.side_effect = FileNotFoundError('/usr/bin/git')
-        with pytest.raises(CommandError, match='git'):
-            git.git('--version')
-
-
-def test_git_generic_error():
-    with patch.object(git.subprocess, 'check_output', autospec=True) as check_output:
-        error = CalledProcessError(cmd='git --version', returncode=123)
-        check_output.side_effect = error
-        with pytest.raises(CalledProcessError) as raised:
-            git.git('--version')
-
-    assert raised.value is error

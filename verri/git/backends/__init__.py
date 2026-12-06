@@ -1,5 +1,6 @@
 import importlib
 import os
+import warnings
 from contextlib import suppress
 
 
@@ -21,12 +22,26 @@ def get_backend(force=None):
             # omit availability check when forced to use a particular backend
             return importlib.import_module(backend)
         else:
-            raise ImportError  # TODO: error / error message
+            warnings.warn(
+                f'WARNING: forced use of unknown git backend "{force}" impossible, falling back to using known backend',
+                UserWarning,
+                stacklevel=2,
+            )
 
+    unavailable = []
     for backend in _KNOWN_BACKENDS.values():
         with suppress(ImportError):
             # treat loadable and available as the same
             if (backend := importlib.import_module(backend)) and getattr(backend, 'AVAILABLE', False):
                 return backend
+        unavailable.append(backend)
 
-    raise ImportError  # TODO: error / error message
+    warnings.warn(
+        f'WARNING: none of the following git backends are available: {", ".join(unavailable)}; '
+        f'versions requiring git will be unreliable or wrong.',
+        RuntimeWarning,
+        stacklevel=2,
+    )
+
+    # force loading a backend that is known to be importable, marked as available or not
+    return get_backend(force='command')

@@ -1,7 +1,4 @@
-"""
-Utility functions related to git repositories.
-"""
-
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -10,27 +7,15 @@ from verri.errors import CommandError, NoRepository, RepositoryTooShallow
 
 
 def commit_ts(ref='HEAD'):
-    """
-    The commit date of *ref*, in UTC.
-
-    :param ref: The ref to get the commit date of (defaults to `HEAD`).
-    :return: The commit date in UTC, timezone-aware.
-    """
     commit = resolve(ref)
     return dates.from_ts(int(git('show', '--quiet', '--format=%cd', '--date=unix', commit)))
 
 
 def resolve(ref='HEAD'):
-    """
-    Resolves *ref* to the commit it points to.
-
-    :param ref: The ref to resolve (defaults to `HEAD`).
-    :return: The full commit hash that *ref* points to.
-    """
     return git('rev-parse', ref)
 
 
-def git(*args):
+def git(*args):  # noqa: SMP403 (not part of the public api, name kept to make call sites more readable)
     """
     Runs the `git` command line, returning its output.
 
@@ -56,18 +41,11 @@ def git(*args):
 
 
 def num_commits_since(ts):
-    """
-    The number of first parent commits since *ts*.
-
-    :param ts: The point in time to count the number of commits since.
-    :return: The number of first parent commits since *ts*.
-    :raise RepositoryTooShallow: If the repository is a shallow clone and the commit count is uncertain.
-    """
     commits = git('log', '--first-parent', f'--since={int(ts.timestamp())}', '--format=%H', '--date=unix').splitlines(
         keepends=False
     )
 
-    if commits and (shallow := shallow_refs()) and commits[-1] in shallow:
+    if commits and (shallow := _shallow_refs()) and commits[-1] in shallow:
         # oldest commit that is included with the --since filter is shallow, unable to check whether there *should* be
         # more commits that would match the --since filter, refuse an unclear commit count
         raise RepositoryTooShallow(commits[-1])
@@ -75,7 +53,7 @@ def num_commits_since(ts):
     return len(commits)
 
 
-def shallow_refs():
+def _shallow_refs():
     """
     The commit hashes at which the repository is shallow.
 
@@ -90,30 +68,14 @@ def shallow_refs():
 
 
 def clean():
-    """
-    Whether the working directory is clean, i.e., no tracked files have been changed.
-
-    :return: `True` if the repository is clean, `False` otherwise.
-    """
     return not git('status', '--porcelain', '--untracked-files=no')
 
 
 def branch():
-    """
-    The name of the current branch, if available.
-
-    :return: The name of the current branch, `None` if there is none.
-    """
     return git('branch', '--show-current') or None
 
 
 def short(ref='HEAD'):
-    """
-    A short commit hash of *ref*, truncated to 7 characters.
-
-    :param ref: The ref to shorten (defaults to `HEAD`).
-    :return: A 7 character commit hash of *ref*.
-    """
     if _is_commit(ref):
         return ref[:7]
     else:
@@ -130,7 +92,15 @@ def _is_commit(ref):
         return False
 
 
+AVAILABLE = bool(shutil.which('git'))
+"""
+Value indicating whether this git backend is available (i.e.: the Python runtime indicates that a `git` command is 
+available).
+"""
+
+
 __all__ = [
+    'AVAILABLE',
     'branch',
     'clean',
     'commit_ts',

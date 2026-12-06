@@ -18,6 +18,11 @@ dependencies = [
 requires-python = ">=3.11"
 scripts = {verri = "verri.console:main"}
 
+[project.optional-dependencies]
+python-git = [
+    "dulwich>=1.2.22",
+]
+
 [project.urls]
 Docs = "https://akaidiot.github.io/verri/"
 Homepage = "https://github.com/akaIDIOT/verri/"
@@ -116,8 +121,9 @@ ignore = [
 [tool.simplint.per-file-ignores]
 # avoid __name__ == '__main__' in … __main__.py
 "verri/__main__.py" = ["SMP106"]
-# backend module not intended as public api
+# backend modules not intended as public api
 "verri/git/backends/command.py" = ["SMP903"]
+"verri/git/backends/python.py" = ["SMP903"]
 
 [build-system]
 # NB: using pdm-backend's own trick to allow a project depend on itself during a build

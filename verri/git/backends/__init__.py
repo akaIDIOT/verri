@@ -7,6 +7,7 @@ from contextlib import suppress
 _KNOWN_BACKENDS = {
     # NB: ordering implies precedence here
     'command': 'verri.git.backends.command',
+    'python': 'verri.git.backends.python',
 }
 
 

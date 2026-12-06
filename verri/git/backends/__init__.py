@@ -29,12 +29,12 @@ def get_backend(force=None):
             )
 
     unavailable = []
-    for backend in _KNOWN_BACKENDS.values():
+    for backend_module in _KNOWN_BACKENDS.values():
         with suppress(ImportError):
             # treat loadable and available as the same
-            if (backend := importlib.import_module(backend)) and getattr(backend, 'AVAILABLE', False):
+            if (backend := importlib.import_module(backend_module)) and getattr(backend, 'AVAILABLE', False):
                 return backend
-        unavailable.append(backend)
+        unavailable.append(backend_module)
 
     warnings.warn(
         f'WARNING: none of the following git backends are available: {", ".join(unavailable)}; '
@@ -43,5 +43,5 @@ def get_backend(force=None):
         stacklevel=2,
     )
 
-    # force loading a backend that is known to be importable, marked as available or not
-    return get_backend(force='command')
+    # avoid further machinery, import a module that *should* be importable, regardless of availability
+    return importlib.import_module('verri.git.backends.command')

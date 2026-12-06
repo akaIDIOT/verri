@@ -67,7 +67,7 @@ def _follow_first_parent(repo, start, since):
         if sha in shallow:
             raise RepositoryTooShallow(sha)
 
-        sha = commit.parents and commit.parents[0]
+        sha = commit.parents[0] if commit.parents else None
 
 
 def short(ref='HEAD'):

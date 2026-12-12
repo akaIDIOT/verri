@@ -43,8 +43,8 @@ def on_gitlab_cicd(empty_environment, monkeypatch):
 @pytest.fixture(
     # define a fixture with multiple params, parametrizing any test that uses it into using multiple git backends
     params=[
-        pytest.param(git_command_backend, id='command'),
-        pytest.param(python_git_backend, id='python'),
+        pytest.param(git_command_backend, id='git-command'),
+        pytest.param(python_git_backend, id='pure-python'),
     ]
 )
 def all_git_backends(request, monkeypatch):

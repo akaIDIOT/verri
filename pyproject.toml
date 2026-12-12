@@ -19,8 +19,8 @@ requires-python = ">=3.11"
 scripts = {verri = "verri.console:main"}
 
 [project.optional-dependencies]
-python-git = [
-    "dulwich>=1.2.22",
+pure-python-git = [
+    "dulwich>=1.2.22",  # TODO: depend on the version that fixes rev-parse' handling of short refs
 ]
 
 [project.urls]

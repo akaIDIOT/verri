@@ -5,7 +5,7 @@ requires-python = ">=3.11"
 environments = [
     "python_version >= \"3.11\"",
 ]
-extras = ["python-git"]
+extras = ["pure-python-git"]
 dependency-groups = ["default", "check", "docs", "test"]
 default-groups = ["default"]
 created-by = "pdm"
@@ -73,7 +73,7 @@ wheels = [
     {name = "dulwich-1.2.22-cp311-cp311-win_arm64.whl",url = "https://files.pythonhosted.org/packages/bc/e3/2026fa01c6aff6d6124419f196d4e56cdb6a222221c7d43d2cd6e4d6d420/dulwich-1.2.22-cp311-cp311-win_arm64.whl",hashes = {sha256 = "193f8c392845885e20d905a5bcb2df2f8533ff77cb78f48fa35a8d444c693479"}},
     {name = "dulwich-1.2.22-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/5a/57/e264e7f210c0e08c8090961d07f485f5023a750cfbd41bcf608dffa49ba0/dulwich-1.2.22-py3-none-any.whl",hashes = {sha256 = "3e5b37a2af11e92a8ae17d32ea232175b26bcfd99569dadc17342ef100d2a99a"}},
 ]
-marker = "\"python-git\" in extras"
+marker = "\"pure-python-git\" in extras"
 
 [packages.tool.pdm]
 dependencies = [
@@ -971,7 +971,7 @@ sdist = {name = "typing_extensions-4.16.0.tar.gz", url = "https://files.pythonho
 wheels = [
     {name = "typing_extensions-4.16.0-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",hashes = {sha256 = "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"}},
 ]
-marker = "python_version < \"3.12\" and \"python-git\" in extras"
+marker = "python_version < \"3.12\" and \"pure-python-git\" in extras"
 
 [packages.tool.pdm]
 dependencies = []
@@ -984,7 +984,7 @@ sdist = {name = "urllib3-2.8.0.tar.gz", url = "https://files.pythonhosted.org/pa
 wheels = [
     {name = "urllib3-2.8.0-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",hashes = {sha256 = "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"}},
 ]
-marker = "\"python-git\" in extras"
+marker = "\"pure-python-git\" in extras"
 
 [packages.tool.pdm]
 dependencies = []
@@ -1058,7 +1058,7 @@ marker = "\"docs\" in dependency_groups or \"test\" in dependency_groups"
 dependencies = []
 
 [tool.pdm]
-hashes = {sha256 = "29bb84d22a72828d7c6412babdeb339a36da8b6dbbfc071eb8ce9c64982b2f6d"}
+hashes = {sha256 = "1b99bc3c2520877eb3d397a3838cb51e9fd111781debf97d84ca292c9c40e7f6"}
 strategy = ["inherit_metadata", "static_urls"]
 
 [[tool.pdm.targets]]

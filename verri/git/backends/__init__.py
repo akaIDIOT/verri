@@ -7,6 +7,7 @@ from contextlib import suppress
 _KNOWN_BACKENDS = {
     # NB: ordering implies precedence here
     'command': 'verri.git.backends.command',
+    'python': 'verri.git.backends.python',
 }
 
 
@@ -15,7 +16,6 @@ def get_backend(force=None):
     Loads a forced or available git backend for `verri.git` to use.
 
     :return: a module that's usable as a verri git backend.
-    :raise ImportError: when forced to load an unknown backend, or no known backend is available.
     """
     if force or (force := os.environ.get('VERRI_FORCE_GIT_BACKEND', None)):
         if backend := _KNOWN_BACKENDS.get(force):

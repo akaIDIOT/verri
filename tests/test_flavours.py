@@ -54,6 +54,7 @@ def test_cherry_flavour(time, version):
             '10-clone-depth-1.tar.gz', pytest.warns(UserWarning, match='fallback version'), '2001.2.3+vcs.too.shallow'
         ),
         identify_repo('11-clone-depth-3.tar.gz', nullcontext(), '2026.6.10.0'),
+        identify_repo('12-detached-head.tar.gz', nullcontext(), '2026.4.27.3'),
     ],
 )
 @freeze_time('2001-02-03T12:34:56.789+00:00')
@@ -83,6 +84,7 @@ def test_strawberry_flavour(inside_repo, repo, context, version):
             '10-clone-depth-1.tar.gz', pytest.warns(UserWarning, match='fallback version'), '2001.2.3+vcs.too.shallow'
         ),
         identify_repo('11-clone-depth-3.tar.gz', nullcontext(), '2026.6.10.dev1+f5a0194'),
+        identify_repo('12-detached-head.tar.gz', nullcontext(), '2026.4.27.dev4+8ffcba0'),
     ],
 )
 @freeze_time('2001-02-03T12:34:56.789+00:00')
@@ -107,6 +109,8 @@ def test_pineapple_flavour_empty_environment(empty_environment, inside_repo, rep
         identify_repo('06-merge-feature-branch.tar.gz', nullcontext(), '2026.4.27.2'),
         identify_repo('07-dirty.tar.gz', nullcontext(), '2026.4.27.dev3+dirty'),
         identify_repo('08-authored-2001.tar.gz', nullcontext(), '2026.4.27.3'),
+        # 12 has the same HEAD as 08, but no way of determining the current branch
+        identify_repo('12-detached-head.tar.gz', nullcontext(), '2026.4.27.dev4+8ffcba0'),
     ],
 )
 @freeze_time('2001-02-03T12:34:56.789+00:00')

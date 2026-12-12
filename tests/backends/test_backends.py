@@ -1,7 +1,11 @@
+import builtins
+import importlib
+
 import pytest
 
 from tests.backends import unavailable_git_backend
 from verri.git import backends
+from verri.git.backends import python as pure_python_git_backend
 
 
 def test_load_backend():
@@ -44,3 +48,29 @@ def test_force_load_unknown_backend(monkeypatch):
         backend = backends.get_backend(force='unknown')
 
     assert backend and backend.__name__ == 'verri.git.backends.command'
+
+
+def test_import_error_fallback(monkeypatch):
+    def dulwich_not_importable(name, *args, **kwargs):
+        if name == 'dulwich' or name.startswith('dulwich.'):
+            raise ImportError(name)
+        # don't break any other imports
+        return importlib.__import__(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, '__import__', dulwich_not_importable)
+
+    with pytest.raises(ImportError):
+        import dulwich  # noqa: F401
+
+    try:
+        importlib.reload(pure_python_git_backend)
+
+        # module should have marked itself as being available
+        assert not pure_python_git_backend.AVAILABLE
+        backend = backends.get_backend(force='python')
+        assert not backend.AVAILABLE
+    finally:
+        monkeypatch.undo()
+        importlib.reload(pure_python_git_backend)
+        # make sure it's back marked as AVAILABLE for any other tests that might use it
+        assert pure_python_git_backend.AVAILABLE

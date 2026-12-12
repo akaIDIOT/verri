@@ -33,6 +33,8 @@ def test_commit_ts(inside_repo):
         identify_repo('10-clone-depth-1.tar.gz', pytest.raises(RepositoryTooShallow, match='f5a0194'), None),
         # still shallow, but the only commit on the commit date is not shallow, should be fine
         identify_repo('11-clone-depth-3.tar.gz', nullcontext(), 1),
+        # detached head state, but the same HEAD as state for 08
+        identify_repo('12-detached-head.tar.gz', nullcontext(), 4),
     ],
 )
 def test_num_commits_since(inside_repo, repo, expected_feedback, num_commits):
@@ -55,6 +57,7 @@ def test_clean(inside_repo):
         identify_repo('04-feature-branch.tar.gz', 'feature/branch'),
         identify_repo('06-merge-feature-branch.tar.gz', 'main'),
         identify_repo('07-dirty.tar.gz', 'main'),
+        identify_repo('12-detached-head.tar.gz', None),
     ],
 )
 def test_branch(inside_repo, repo, branch):
@@ -70,6 +73,7 @@ def test_branch(inside_repo, repo, branch):
         identify_repo('02-initial-commit.tar.gz', nullcontext(), '2de5e2d'),
         identify_repo('04-feature-branch.tar.gz', nullcontext(), 'd1a9df9'),
         identify_repo('07-dirty.tar.gz', nullcontext(), 'f586083'),
+        identify_repo('12-detached-head.tar.gz', nullcontext(), '8ffcba0'),
     ],
 )
 def test_resolve_short(inside_repo, repo, expected_feedback, commit):

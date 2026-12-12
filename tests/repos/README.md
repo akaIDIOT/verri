@@ -14,6 +14,7 @@ behaviour of verri's git components:
 ● ╯    f586083 06-merge-feature-branch.tar.gz
 │              07-dirty.tar.gz
 ●      8ffcba0 08-authored-2001.tar.gz
+│              12-detached-head.tar.gz
 │   2026-06-10
 ●      f5a0194 09-new-commit-date.tar.gz
 │              10-clone-depth-1.tar.gz

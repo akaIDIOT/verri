@@ -46,27 +46,28 @@ def _rev_parse(repo, ref):
         # TODO: does not seem to support short refs, though it claims to?
         return porcelain.rev_parse(repo, ref)
     except KeyError as error:
-        # TODO: error message
         # TODO: "CommandError" is odd when this was reached without calling a command
-        raise CommandError from error
+        raise CommandError(ref) from error
 
 
 def num_commits_since(ts):
     with _repo() as repo:
-        commits = list(_follow_first_parent(repo, start=repo.head(), since=int(ts.timestamp())))
+        commits = list(_follow_first_parent(repo, oldest=ts))
 
     return len(commits)
 
 
-def _follow_first_parent(repo, start, since):
+def _follow_first_parent(repo, oldest):
+    oldest = int(oldest.timestamp())
     shallow = repo.get_shallow()
-    sha = start
-    while sha and (commit := repo[sha]) and commit.commit_time >= since:
+    sha = repo.head()
+    while sha and (commit := repo[sha]) and commit.commit_time >= oldest:
         yield sha
 
         if sha in shallow:
+            # reached a shallow ref before reaching the cutoff point (oldest)
             raise RepositoryTooShallow(sha)
-
+        # follow the first parent for the next iteration, if available
         sha = commit.parents[0] if commit.parents else None
 
 

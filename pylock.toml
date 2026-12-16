@@ -210,6 +210,19 @@ dependencies = [
 ]
 
 [[packages]]
+name = "tomlkit"
+version = "0.15.3"
+requires-python = ">=3.9"
+sdist = {name = "tomlkit-0.15.3.tar.gz", url = "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz", hashes = {sha256 = "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"}}
+wheels = [
+    {name = "tomlkit-0.15.3-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",hashes = {sha256 = "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"}},
+]
+marker = "\"hatchling\" in extras or \"test\" in dependency_groups"
+
+[packages.tool.pdm]
+dependencies = []
+
+[[packages]]
 name = "mkdocstrings-python"
 version = "2.0.11"
 requires-python = ">=3.11"
@@ -913,19 +926,6 @@ marker = "\"docs\" in dependency_groups"
 dependencies = []
 
 [[packages]]
-name = "tomlkit"
-version = "0.15.3"
-requires-python = ">=3.9"
-sdist = {name = "tomlkit-0.15.3.tar.gz", url = "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz", hashes = {sha256 = "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"}}
-wheels = [
-    {name = "tomlkit-0.15.3-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",hashes = {sha256 = "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"}},
-]
-marker = "\"hatchling\" in extras"
-
-[packages.tool.pdm]
-dependencies = []
-
-[[packages]]
 name = "watchdog"
 version = "7.1.1"
 requires-python = ">=3.11"
@@ -1006,7 +1006,7 @@ marker = "\"docs\" in dependency_groups or \"test\" in dependency_groups"
 dependencies = []
 
 [tool.pdm]
-hashes = {sha256 = "f2f49db1c3360689f70dfadb3583a7b42c28c561a82fd5759f7787342a971013"}
+hashes = {sha256 = "6274d88701f23ee8f3be3871de5a0bab48a45dc17b7e2cb2d025746e28044cbd"}
 strategy = ["inherit_metadata", "static_urls"]
 
 [[tool.pdm.targets]]

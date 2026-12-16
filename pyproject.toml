@@ -44,6 +44,7 @@ test = [
     "coverage",
     "freezegun",
     "pytest",
+    "tomlkit",
 ]
 
 [tool.pdm.version]

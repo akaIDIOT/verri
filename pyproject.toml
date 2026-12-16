@@ -18,6 +18,11 @@ dependencies = [
 requires-python = ">=3.11"
 scripts = {verri = "verri.console:main"}
 
+[project.optional-dependencies]
+# NB: using hatchling will typically already include hatchling in the build system requirements, specifying the
+#     hatchling extra is likely never needed
+hatchling = ["hatchling"]
+
 [project.urls]
 Docs = "https://akaidiot.github.io/verri/"
 Homepage = "https://github.com/akaIDIOT/verri/"

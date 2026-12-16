@@ -5,7 +5,7 @@ requires-python = ">=3.11"
 environments = [
     "python_version >= \"3.11\"",
 ]
-extras = []
+extras = ["hatchling"]
 dependency-groups = ["default", "check", "docs", "test"]
 default-groups = ["default"]
 created-by = "pdm"
@@ -18,7 +18,7 @@ sdist = {name = "packaging-26.4.tar.gz", url = "https://files.pythonhosted.org/p
 wheels = [
     {name = "packaging-26.4-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",hashes = {sha256 = "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"}},
 ]
-marker = "\"default\" in dependency_groups or \"docs\" in dependency_groups or \"test\" in dependency_groups"
+marker = "\"default\" in dependency_groups or \"docs\" in dependency_groups or \"hatchling\" in extras or \"test\" in dependency_groups"
 
 [packages.tool.pdm]
 dependencies = []
@@ -190,6 +190,39 @@ dependencies = [
 ]
 
 [[packages]]
+name = "hatchling"
+version = "1.33.0"
+requires-python = ">=3.10"
+sdist = {name = "hatchling-1.33.0.tar.gz", url = "https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz", hashes = {sha256 = "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"}}
+wheels = [
+    {name = "hatchling-1.33.0-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/32/64/4afe5dd77b2939a93e8c9513f8082dbd049ecba9c1484a379a0f6ae29d6b/hatchling-1.33.0-py3-none-any.whl",hashes = {sha256 = "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d"}},
+]
+marker = "\"hatchling\" in extras"
+
+[packages.tool.pdm]
+dependencies = [
+    "packaging>=24.2",
+    "pathspec>=0.10.1",
+    "pluggy>=1.0.0",
+    "tomli>=1.2.2; python_version < \"3.11\"",
+    "tomlkit>=0.11.1",
+    "trove-classifiers",
+]
+
+[[packages]]
+name = "tomlkit"
+version = "0.15.3"
+requires-python = ">=3.9"
+sdist = {name = "tomlkit-0.15.3.tar.gz", url = "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz", hashes = {sha256 = "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"}}
+wheels = [
+    {name = "tomlkit-0.15.3-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",hashes = {sha256 = "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"}},
+]
+marker = "\"hatchling\" in extras or \"test\" in dependency_groups"
+
+[packages.tool.pdm]
+dependencies = []
+
+[[packages]]
 name = "mkdocstrings-python"
 version = "2.0.11"
 requires-python = ">=3.11"
@@ -327,7 +360,20 @@ sdist = {name = "pluggy-1.7.0.tar.gz", url = "https://files.pythonhosted.org/pac
 wheels = [
     {name = "pluggy-1.7.0-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl",hashes = {sha256 = "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"}},
 ]
-marker = "\"test\" in dependency_groups"
+marker = "\"hatchling\" in extras or \"test\" in dependency_groups"
+
+[packages.tool.pdm]
+dependencies = []
+
+[[packages]]
+name = "pathspec"
+version = "1.1.1"
+requires-python = ">=3.9"
+sdist = {name = "pathspec-1.1.1.tar.gz", url = "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz", hashes = {sha256 = "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"}}
+wheels = [
+    {name = "pathspec-1.1.1-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl",hashes = {sha256 = "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"}},
+]
+marker = "\"docs\" in dependency_groups or \"hatchling\" in extras"
 
 [packages.tool.pdm]
 dependencies = []
@@ -601,19 +647,6 @@ dependencies = [
     "pyyaml>=5.1",
     "watchdog>=2.0",
 ]
-
-[[packages]]
-name = "pathspec"
-version = "1.1.1"
-requires-python = ">=3.9"
-sdist = {name = "pathspec-1.1.1.tar.gz", url = "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz", hashes = {sha256 = "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"}}
-wheels = [
-    {name = "pathspec-1.1.1-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl",hashes = {sha256 = "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"}},
-]
-marker = "\"docs\" in dependency_groups"
-
-[packages.tool.pdm]
-dependencies = []
 
 [[packages]]
 name = "pyyaml"
@@ -948,6 +981,18 @@ marker = "\"docs\" in dependency_groups"
 dependencies = []
 
 [[packages]]
+name = "trove-classifiers"
+version = "2026.9.21.13"
+sdist = {name = "trove_classifiers-2026.9.21.13.tar.gz", url = "https://files.pythonhosted.org/packages/bf/93/af436dfaa845cab5d96f0adbc1e4f3730532d37fa249e4eb796fb1d7fc82/trove_classifiers-2026.9.21.13.tar.gz", hashes = {sha256 = "0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71"}}
+wheels = [
+    {name = "trove_classifiers-2026.9.21.13-py3-none-any.whl",url = "https://files.pythonhosted.org/packages/30/81/0da8afb52a71d0a4f2bd3152357b1a441e393b286374802b9d3addab4ab5/trove_classifiers-2026.9.21.13-py3-none-any.whl",hashes = {sha256 = "8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17"}},
+]
+marker = "\"hatchling\" in extras"
+
+[packages.tool.pdm]
+dependencies = []
+
+[[packages]]
 name = "tzdata"
 version = "2026.6"
 requires-python = ">=2"
@@ -961,7 +1006,7 @@ marker = "\"docs\" in dependency_groups or \"test\" in dependency_groups"
 dependencies = []
 
 [tool.pdm]
-hashes = {sha256 = "7d9f3aec021c152671bce74db65e35162fea2a05d5f13c18f199fe6098e618c6"}
+hashes = {sha256 = "6274d88701f23ee8f3be3871de5a0bab48a45dc17b7e2cb2d025746e28044cbd"}
 strategy = ["inherit_metadata", "static_urls"]
 
 [[tool.pdm.targets]]

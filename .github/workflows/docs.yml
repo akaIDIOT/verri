@@ -22,7 +22,7 @@ jobs:
       - uses: pdm-project/setup-pdm@v4
         with:
           python-version: '3.15'
-      - run: pdm install --group docs
+      - run: pdm install --group :all
       - run: pdm run docs
       - uses: actions/upload-pages-artifact@v5
         with:

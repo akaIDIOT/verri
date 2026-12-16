@@ -23,6 +23,9 @@ scripts = {verri = "verri.console:main"}
 #     hatchling extra is likely never needed
 hatchling = ["hatchling"]
 
+[project.entry-points.hatch]
+verri = "verri.hooks.hatchling"
+
 [project.urls]
 Docs = "https://akaidiot.github.io/verri/"
 Homepage = "https://github.com/akaIDIOT/verri/"
@@ -118,7 +121,11 @@ ignore = [
     "SMP505",  # allow single-use helper functions
     "SMP807",  # allow assert statements that could be combined
 ]
-per-file-ignores = {"verri/__main__.py" = ["SMP106"]}  # avoid __name__ == '__main__' in … __main__.py}
+[tool.simplint.per-file-ignores]
+# avoid __name__ == '__main__' in … __main__.py}
+"verri/__main__.py" = ["SMP106"]
+# hatchling backend hook not intended as a public api
+"verri/hooks/hatchling.py" = ["SMP903"]
 
 [build-system]
 # NB: using pdm-backend's own trick to allow a project depend on itself during a build
